@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Web Dashboard - Hemant Sharma</title>
+
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+/* HEADER */
+.header {
+    background: #123b66;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.header h1 {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+/* REFRESH BUTTON */
+.refresh-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s ease;
+}
+
+.refresh-btn:hover {
+    background: #1d4ed8;
+}
+
+.refresh-btn:active {
+    transform: scale(0.98);
+}
+
+/* MAIN CONTAINER */
+
+/* RESPONSIVE IFRAME WRAPPER */
+.sheet-wrapper {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+}
+
+.sheet-wrapper iframe {
+    width: 100%;
+  
+    height: 850px;
+    border: none;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-size: 19px;
+    }
+
+
+
+    .sheet-wrapper {
+        padding: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>Live Free Stock 6102</h1>
+    <button class="refresh-btn" onclick="refreshSheet()">&#x21bb; Refresh Sheet</button>
+</header>
+
+
+    <div class="sheet-wrapper">
+      <iframe width="100%" height="900px" frameborder="0"  src="https://1drv.ms/x/c/4e16879573896053/IQQF6vtEme4iS4gJznjbptAPASMXLgqSyEoDtzgmZP9g4rU?em=2&wdAllowInteractivity=False&Item='Sheet1'!A1%3AE180&wdInConfigurator=True&wdInConfigurator=True"></iframe>
+    </div>
+
+<footer>
+    &copy; 2026 Hemant Sharma
+</footer>
+
+<script>
+function refreshSheet() {
+    const iframe = document.getElementById('stockSheet');
+    const url = new URL(iframe.src);
+    url.searchParams.set('_t', Date.now()); // Forces a fresh load instead of browser cache
+    iframe.src = url.toString();
+}
+</script>
+
+</body>
+</html>
